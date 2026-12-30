@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="iCONNECT 2027: Student Innovation and Real-World Solutions Challenge, 8th January 2027, Asansol Engineering College.">
+<title>iCONNECT 2027 | Student Innovation Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--navy:#0b2d4d;--deep:#071d33;--cyan:#18c1d1;--gold:#f5a900;--white:#fff;--light:#f4f7fa;--ink:#122235;--muted:#53677a;--line:#d8e2ea;--pad:clamp(20px,7vw,110px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.7}
+h1,h2,h3{line-height:1.15;margin:0 0 16px}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;max-width:20ch}
+a{color:inherit;text-decoration:none}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.skip{position:absolute;left:-999px;z-index:30;background:var(--gold);color:var(--deep);padding:10px}
+.skip:focus{left:10px;top:10px}
+.dark{background:var(--deep);color:var(--white)}
+.tint{background:var(--light)}
+
+.header{position:sticky;top:0;z-index:20;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,3vw,48px);background:var(--navy);color:var(--white);border-bottom:2px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border:1px dashed currentColor;border-radius:4px;font-size:10px;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+#nav{display:flex;align-items:center;gap:clamp(10px,1.5vw,22px);font-size:13px;font-weight:600}
+#nav a:not(.btn){padding:6px 0;border-bottom:2px solid transparent}
+#nav a:not(.btn):hover{border-color:var(--gold)}
+#nav .parent{color:var(--cyan)}
+.toggle{display:none}
+.btn{display:inline-block;padding:12px 20px;border:1px solid transparent;border-radius:4px;font-weight:800;font-size:14px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:var(--gold);color:var(--deep)}
+.line{border-color:var(--cyan)}
+.line:hover{background:#18c1d122}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:48px;padding:48px var(--pad);background:radial-gradient(circle at 85% 40%,#134a73,transparent 55%),var(--deep)}
+.parent-line{display:flex;align-items:center;gap:12px;font-size:13px;color:#b8cddd}
+.hero h1{font-size:clamp(46px,6.2vw,88px);font-weight:800;letter-spacing:-.055em;margin:24px 0 12px}
+.hero h1 span{display:inline-block;color:var(--cyan)}
+.expansion{color:var(--gold);font-weight:600;max-width:52ch;margin:0 0 24px}
+.hero h2{font-size:clamp(22px,2.6vw,34px);max-width:24ch}
+.lead{max-width:62ch;color:#ccdae6}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.facts{display:flex;flex-wrap:wrap;gap:16px 40px;margin:0;padding-top:20px;border-top:1px solid #ffffff2b}
+.facts dt{font-size:12px;color:var(--cyan)}
+.facts dd{margin:0;font-weight:600}
+.circuit{justify-self:center;margin:0;font-size:clamp(26px,3vw,42px);font-weight:800;counter-reset:n}
+.circuit li{position:relative;padding:0 0 76px 64px}
+.circuit li::before{content:"";position:absolute;left:0;top:14px;width:22px;height:22px;border:4px solid var(--cyan);transform:rotate(45deg)}
+.circuit li::after{content:"";position:absolute;left:12px;top:45px;bottom:-6px;width:2px;background:linear-gradient(var(--cyan),var(--gold))}
+.circuit li:last-child{padding-bottom:0;color:var(--gold)}
+.circuit li:last-child::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 32px var(--gold)}
+.circuit li:last-child::after{display:none}
+
+.section{padding:88px var(--pad)}
+.split{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center}
+.intro{color:var(--muted);margin:0 0 32px}
+.dark .intro{color:#ccdae6;font-size:18px}
+.intro strong{color:var(--gold)}
+.ticks li{padding:6px 0 6px 24px;position:relative;font-weight:600}
+.ticks li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:9px;background:var(--cyan)}
+.domains{margin:0;background:var(--navy);color:var(--white);padding:20px 28px;border-top:5px solid var(--cyan)}
+.domains li{padding:13px 0;border-bottom:1px solid #ffffff24;font-weight:600;transition:padding .2s,color .2s}
+.domains li:hover{padding-left:10px;color:var(--cyan)}
+.domains li:last-child{border:0}
+
+.rounds{display:grid;grid-template-columns:repeat(3,1fr);margin:48px 0 0}
+.rounds li{border-top:2px solid var(--cyan);padding:28px 28px 0 0;position:relative;color:#ccdae6}
+.rounds li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;background:var(--cyan);transform:rotate(45deg)}
+.rounds li:last-child,.rounds li:last-child::before{border-color:var(--gold)}
+.rounds li:last-child::before{background:var(--gold)}
+.rounds b{font-size:44px;color:var(--gold)}
+.rounds h3{color:var(--white)}
+
+.judges,.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:24px}
+.judge,.team{background:var(--white);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.judge:hover,.team:hover{transform:translateY(-5px);box-shadow:0 18px 36px #071d3324;border-color:var(--cyan)}
+.photo{aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(160deg,var(--navy),var(--deep));color:#b8cddd;font-size:13px;border-bottom:4px solid var(--gold)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.body{padding:20px}
+.body h3{font-size:19px;margin-bottom:8px}
+.body p{margin:4px 0;color:var(--muted);font-size:14px}
+.team .photo{aspect-ratio:16/9;border-color:var(--cyan)}
+.body .tag{color:#08707c;font-size:12px;font-weight:800}
+.body .project{color:var(--ink);font-weight:600}
+
+.filters{display:flex;flex-wrap:wrap;gap:16px}
+.filters label{display:grid;gap:4px;flex:1 1 240px;max-width:380px;font-size:13px;font-weight:600}
+.filters input,.filters select{width:100%;padding:12px;border:1px solid var(--line);border-radius:4px;font:inherit;background:var(--white);color:var(--ink)}
+.count{font-size:13px;color:var(--muted)}
+
+.podium{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:end;gap:16px;text-align:center}
+.podium li{padding:32px 12px;border:1px solid #ffffff30;border-top:5px solid #c5d1dc;transition:transform .25s}
+.podium li:hover{transform:translateY(-5px)}
+.podium span{display:block;font-weight:600}
+.podium b{font-size:clamp(30px,4.5vw,54px)}
+.podium .second{order:1}
+.podium .first{order:2;padding-block:64px;background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.podium .third{order:3;border-top-color:#cd8a52}
+.first::before{content:"★";display:block;font-size:42px;line-height:1}
+.extras{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:32px}
+.extras li::before{content:"◆ ";color:var(--cyan)}
+
+.ticket{background:var(--white);border-left:6px solid var(--gold);padding:28px 32px}
+.ticket small{display:block;color:var(--muted)}
+.ticket strong{display:block;font-size:22px}
+
+.footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;padding:56px var(--pad);border-top:3px solid var(--gold);font-size:14px}
+.footer h3{font-size:16px;margin:8px 0}
+.footer a{color:var(--cyan)}
+
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.js .reveal.shown{opacity:1;transform:none}
+
+@media(max-width:1100px){
+  .toggle{display:block;width:44px;height:44px;background:none;border:0;cursor:pointer}
+  .toggle span,.toggle span::before,.toggle span::after{display:block;width:24px;height:2px;margin:auto;background:var(--white);transition:transform .2s}
+  .toggle span::before,.toggle span::after{content:""}
+  .toggle span::before{transform:translateY(-7px)}
+  .toggle span::after{transform:translateY(5px)}
+  .toggle[aria-expanded="true"] span{background:transparent}
+  .toggle[aria-expanded="true"] span::before{transform:translateY(0) rotate(45deg)}
+  .toggle[aria-expanded="true"] span::after{transform:translateY(-2px) rotate(-45deg)}
+  #nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:16px 24px 24px;background:var(--navy);max-height:calc(100vh - 76px);overflow:auto}
+  #nav.open{display:flex}
+  #nav .btn{text-align:center}
+}
+@media(max-width:800px){
+  .hero,.split,.rounds,.podium{grid-template-columns:1fr}
+  .section{padding-block:60px}
+  .split{gap:32px}
+  .circuit{justify-self:start;font-size:24px}
+  .circuit li{padding-bottom:34px}
+  .rounds li{padding-bottom:28px}
+  .podium li,.podium .first{order:0;padding-block:24px}
+  .podium .first{order:-1}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <a class="brand" href="#home">
+    <!-- iCONNECT LOGO: replace the text with <img src="iconnect-logo.png" alt="iCONNECT logo"> -->
+    <span class="logo" id="iconnect-logo">Logo</span><strong>iCONNECT 2027</strong>
+  </a>
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
+  <nav id="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#competition">Competition</a><a href="#judges">Judges</a><a href="#finalists">Finalists</a><a href="#prizes">Prizes</a><a href="#contact">Contact</a>
+    <a class="parent" href="https://www.iconcise.in/">iConCISE site ↗</a>
+    <a class="btn gold" href="#finalists">View Finalists</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero dark" id="home">
+  <div>
+    <!-- iConCISE LOGO: put an <img alt="iConCISE 2027 logo"> inside this box -->
+    <div class="parent-line"><span class="logo" id="iconcise-logo">Logo</span>An iConCISE 2027 innovation challenge</div>
+    <h1>iCONNECT <span>2027</span></h1>
+    <p class="expansion">International Conclave for Next-Gen Entrepreneurship, Creativity and Technology</p>
+    <h2>Student Innovation and Real-World Solutions Challenge</h2>
+    <p class="lead">Bringing together student innovators, creative thinkers and technology enthusiasts to showcase solutions that address real-world challenges. A platform where ideas meet innovation and innovation creates impact.</p>
+    <div class="actions"><a class="btn gold" href="#about">Explore the Event</a><a class="btn line" href="#finalists">View Finalists</a></div>
+    <dl class="facts"><div><dt>Date</dt><dd>8th January 2027</dd></div><div><dt>Venue</dt><dd>Asansol Engineering College, Asansol, West Bengal</dd></div></dl>
+  </div>
+  <ol class="circuit" aria-label="Tagline: Think. Innovate. Connect."><li>Think.</li><li>Innovate.</li><li>Connect.</li></ol>
+</section>
+
+<section class="section split" id="about">
+  <div>
+    <h2>Where Innovation Meets Real-World Impact</h2>
+    <p>iCONNECT is a student-centric innovation challenge organised by the IEEE Technology and Engineering Management Society (TEMS) Student Chapter and the IEEE Computer Society Student Chapter of Asansol Engineering College, under iConCISE 2027, the International Conference on Computation, Communication &amp; Intelligent Systems in Engineering.</p>
+    <p>It gives students a place to present technology-driven ideas, prototypes and projects that tackle real problems. Previously developed projects are welcome.</p>
+    <ul class="ticks"><li>Student-centric innovation challenge</li><li>Technology-driven problem-solving</li><li>A platform to showcase ideas and projects</li><li>Feedback from an expert panel</li><li>Practical, scalable and meaningful solutions</li></ul>
+  </div>
+  <ul class="domains" aria-label="Project types">
+    <li>Software applications</li><li>Hardware prototypes</li><li>AI and machine learning</li><li>Internet of Things</li><li>Data-driven solutions</li><li>Engineering projects</li><li>Other technology solutions</li>
+  </ul>
+</section>
+
+<section class="section dark" id="competition">
+  <h2>Three Rounds. One Innovation Journey.</h2>
+  <ol class="rounds">
+    <li><b>01</b><h3>Online PDF Submission</h3><p>Teams submit a PDF presentation outlining their project, problem statement, proposed solution and important aspects of their innovation.</p></li>
+    <li><b>02</b><h3>Online Evaluation</h3><p>Shortlisted teams present their projects before an expert panel and explain their ideas, applications and potential.</p></li>
+    <li><b>03</b><h3>Grand Finale</h3><p>Selected teams participate in the offline Grand Finale at Asansol Engineering College on 8th January 2027.</p></li>
+  </ol>
+</section>
+
+<section class="section tint" id="judges">
+  <h2>Meet the Expert Panel</h2>
+  <p class="intro">The judges who will evaluate the finalist teams. Profiles will be announced here.</p>
+  <!-- Judge cards are built from the JUDGES list at the top of iconnect.js -->
+  <div class="judges" id="judge-grid"></div>
+</section>
+
+<section class="section" id="finalists">
+  <h2>Meet the Finalists</h2>
+  <p class="intro">Teams selected for the iCONNECT 2027 Grand Finale. Details will be announced here.</p>
+  <div class="filters">
+    <label>Search<input type="search" id="search" placeholder="Team, project or college"></label>
+    <label>Category<select id="category"><option value="">All categories</option></select></label>
+  </div>
+  <p id="count" class="count" aria-live="polite"></p>
+  <!-- Team cards are built from the TEAMS list at the top of iconnect.js -->
+  <div class="teams" id="team-grid"></div>
+</section>
+
+<section class="section dark" id="prizes">
+  <h2>Celebrating Innovation</h2>
+  <p class="intro">Total prize pool: <strong>₹18,000</strong></p>
+  <ol class="podium">
+    <li class="first"><span>1st Place</span><b>₹10,000</b></li>
+    <li class="second"><span>2nd Place</span><b>₹5,000</b></li>
+    <li class="third"><span>3rd Place</span><b>₹3,000</b></li>
+  </ol>
+  <ul class="extras"><li>Certificates</li><li>Exclusive official iCONNECT merchandise for the top three teams</li><li>30 MAR Points</li></ul>
+</section>
+
+<section class="section tint split" id="finale">
+  <div>
+    <h2>The Grand Finale</h2>
+    <p>Congratulations and welcome to our selected teams. Bring your ideas, show what you have built and enjoy the day with fellow innovators.</p>
+  </div>
+  <div class="ticket">
+    <p><small>Date</small><strong>8th January 2027</strong></p>
+    <p><small>Venue</small><strong>Asansol Engineering College</strong>Asansol, West Bengal, India</p>
+    <a class="btn gold" href="https://www.google.com/maps/search/?api=1&amp;query=Asansol+Engineering+College" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer dark" id="contact">
+  <div>
+    <!-- FOOTER LOGO: replace the text with an <img alt="iCONNECT logo"> -->
+    <span class="logo" id="footer-logo">Logo</span>
+    <h3>iCONNECT 2027</h3><p>Think. Innovate. Connect.</p>
+  </div>
+  <div><h3>Organised by</h3><p>IEEE TEMS Student Chapter<br>IEEE Computer Society Student Chapter<br>Asansol Engineering College</p></div>
+  <div><h3>Contact</h3>
+    <!-- CONTACT DETAILS: replace these placeholders -->
+    <p>Coordinator: [Name to be added]<br>Email: [Email to be added]<br>Phone: [Number to be added]</p></div>
+  <div><h3>Links</h3><p><a href="https://www.iconcise.in/">iConCISE 2027 website ↗</a><br><a href="https://unstop.com/competitions/iconnect-2027-student-innovation-business-solutions-challenge-asansol-engineering-college-aec-west-bengal-1816509/amp" target="_blank" rel="noopener">Official event page on Unstop ↗</a></p></div>
+</footer>
+<script>
+/* ===== EDIT JUDGES HERE =====
+   One { } block per judge; add or remove blocks freely.
+   photo: file path such as "images/judge-1.jpg" ("" shows a placeholder). Best ratio 4:5. */
+const JUDGES = [1, 2, 3].map(n => ({
+  name: `[Judge ${n} name]`,
+  designation: "[Designation]",
+  organisation: "[Organisation / institution]",
+  expertise: "[Department or expertise]",
+  photo: ""
+}));
+/* To enter real details, replace the whole list above with:
+const JUDGES = [
+  { name: "", designation: "", organisation: "", expertise: "", photo: "" },
+];
+*/
+
+/* ===== EDIT FINALIST TEAMS HERE =====
+   category must match one of CATEGORIES exactly.
+   image: team logo or project picture, best ratio 16:9 ("" shows a placeholder). */
+const CATEGORIES = [
+  "Artificial Intelligence & Machine Learning",
+  "Software & Applications",
+  "Hardware & IoT",
+  "Engineering Innovation",
+  "Other Technology Solutions"
+];
+const TEAMS = CATEGORIES.map((category, i) => ({
+  team: `[Placeholder team ${i + 1}]`,
+  project: "[Project title]",
+  college: "[Institution / college]",
+  description: "[Short project description]",
+  category,
+  image: ""
+}));
+
+/* ===== Page behaviour ===== */
+const $ = selector => document.querySelector(selector);
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function card(type, image, alt, lines) {
+  const article = el("article", type);
+  const frame = el("div", "photo", image ? "" : type === "judge" ? "Photo to be added" : "Team image to be added");
+  if (image) {
+    const img = el("img");
+    img.src = image;
+    img.alt = alt;
+    img.loading = "lazy";
+    frame.append(img);
+  }
+  const body = el("div", "body");
+  lines.forEach(([tag, className, text]) => text && body.append(el(tag, className, text)));
+  article.append(frame, body);
+  return article;
+}
+
+JUDGES.forEach(j => $("#judge-grid").append(card("judge", j.photo, `Portrait of ${j.name}`, [
+  ["h3", "", j.name], ["p", "project", j.designation], ["p", "", j.organisation], ["p", "", j.expertise]
+])));
+
+CATEGORIES.forEach(c => $("#category").add(new Option(c, c)));
+
+function showTeams() {
+  const query = $("#search").value.trim().toLowerCase();
+  const category = $("#category").value;
+  const matches = TEAMS.filter(t =>
+    (!category || t.category === category) &&
+    [t.team, t.project, t.college, t.description].join(" ").toLowerCase().includes(query));
+  $("#team-grid").replaceChildren(...matches.map(t => card("team", t.image, `${t.team}: ${t.project}`, [
+    ["p", "tag", t.category], ["h3", "", t.team], ["p", "project", t.project], ["p", "", t.college], ["p", "", t.description]
+  ])));
+  $("#count").textContent = matches.length
+    ? `Showing ${matches.length} of ${TEAMS.length} teams`
+    : "No teams match. Try another search or choose All categories.";
+}
+$("#search").addEventListener("input", showTeams);
+$("#category").addEventListener("change", showTeams);
+showTeams();
+
+/* Mobile menu */
+const toggle = $(".toggle");
+const nav = $("#nav");
+function setMenu(open) {
+  nav.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", open);
+  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.addEventListener("click", e => e.target.closest("a") && setMenu(false));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && nav.classList.contains("open")) {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+
+/* Reveal section headings and timeline on scroll */
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("shown");
+      observer.unobserve(entry.target);
+    }
+  }), { threshold: 0.1 });
+  document.querySelectorAll(".section h2, .rounds, .podium, .domains, .ticket").forEach(node => {
+    node.classList.add("reveal");
+    observer.observe(node);
+  });
+}
+</script>
+</body>
+</html>
