@@ -89,3 +89,25 @@
 }
 .hero-visual .visual-caption,
 .hero-visual .hero-stamp{display:none}
+
+/* Finalist reveal */
+.finalists{position:relative;overflow:hidden;background:linear-gradient(135deg,#f7f7f2 0%,#edf4f1 100%)}
+.finalists::after{content:"FINAL";position:absolute;right:-.04em;top:102px;color:#073b5908;font:800 clamp(150px,27vw,390px)/.8 Manrope;letter-spacing:-.09em;pointer-events:none}
+.finalists>.section-kicker,.finalists-heading,.finalist-list{position:relative;z-index:1}
+.finalists-heading{display:grid;grid-template-columns:1fr auto;align-items:end;gap:50px;margin:38px 0 40px}
+.finalists-heading h2{margin:0 0 16px}
+.finalists-heading h2 em{color:#0d8d9b}
+.finalists-heading .section-copy{margin:0;max-width:480px}
+.finale-date{display:grid;grid-template-columns:auto auto;column-gap:15px;align-items:center;border-left:1px solid #c9d9d8;padding:4px 0 4px 24px;color:var(--navy)}
+.finale-date span,.finale-date small{grid-column:1/-1;font-size:9px;font-weight:700;letter-spacing:.13em;color:#668087}
+.finale-date strong{font:800 70px/.9 Manrope;letter-spacing:-.08em;color:var(--gold)}
+.finale-date b{font:800 16px/1.2 Manrope;max-width:90px}
+.finale-date small{margin-top:9px;font-size:8px}
+.finalist-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.finalist-list li{min-height:76px;display:flex;align-items:center;gap:15px;padding:15px 19px;background:#fff;border:1px solid #dbe5e2;box-shadow:0 8px 24px #073b5908;transition:transform .2s,border-color .2s,box-shadow .2s}
+.finalist-list li:hover{transform:translateY(-3px);border-color:#9bc9c9;box-shadow:0 12px 28px #073b5914}
+.finalist-list li>span{font:700 10px Manrope;letter-spacing:.08em;color:#0d8d9b}
+.finalist-list li>strong{font:700 16px Manrope;letter-spacing:-.035em;color:var(--navy)}
+.finalist-list li>i{margin-left:auto;color:var(--gold);font-style:normal;font-size:17px}
+@media(max-width:900px){.finalists-heading{gap:30px}.finalist-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.finalists-heading{display:flex;flex-direction:column;align-items:flex-start;gap:25px;margin:28px 0}.finale-date{padding-left:16px}.finale-date strong{font-size:58px}.finalist-list{grid-template-columns:1fr;gap:9px}.finalist-list li{min-height:64px;padding:12px 15px}.finalist-list li>strong{font-size:15px}.finalists::after{top:115px;right:-12px}}
